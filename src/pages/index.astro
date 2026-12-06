@@ -9,13 +9,27 @@ import { SITE_TITLE } from '@/consts';
 
 <BaseLayout title={SITE_TITLE} headProps={{ image: '/og/index.png' }}>
   <Intro />
-  <h2>Notes:</h2>
+  <nav aria-label='Site sections'>
+    <a href='/notes/'>Blog</a>
+    <a href='/reading/'>Notes</a>
+    <a href='/essays/'>Essays</a>
+    <a href='/featured-poem/'>Featured Poem</a>
+  </nav>
+
+  <h2>Blog</h2>
   <Notes />
 
   <Footer slot='footer' />
 </BaseLayout>
 
 <style>
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em 2ch;
+    margin-bottom: 2em;
+  }
+
   h2 {
     margin-bottom: 0.5em;
 

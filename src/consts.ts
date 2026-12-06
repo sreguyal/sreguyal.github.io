@@ -1,4 +1,4 @@
-export const SITE_TITLE = 'Euan Muir';
+export const SITE_TITLE = 'Sabrina Reguyal';
 export const SITE_DESCRIPTION = 'Notes from a beautiful place out in the country';
 export const SITE_URL = process.env.SITE_URL || 'https://sreguyal.github.io';
 
@@ -8,7 +8,6 @@ export const PORTRAIT: { light: string; dark?: string } | undefined = {
 };
 
 export const LINKS = [
-  { label: 'Email', href: 'mailto:euan@example.com' },
-  { label: 'GitHub', href: 'https://github.com/' },
-  { label: 'Last.fm', href: 'https://www.last.fm/' },
+  { label: 'Email', href: 'mailto:sreguyal@stanford.edu' },
+  { label: 'GitHub', href: 'https://github.com/sreguyal' },
 ];
