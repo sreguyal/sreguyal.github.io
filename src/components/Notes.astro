@@ -12,7 +12,7 @@ const notesByYear = Map.groupBy(notes, (note) => note.data.pubDate.getUTCFullYea
       <ul>
         {yearNotes.map((note) => (
           <li>
-            <a href={`/notes/${note.id}/`}>{note.data.title}</a>
+            <a href={`/blog/${note.id}/`}>{note.data.title}</a>
           </li>
         ))}
       </ul>

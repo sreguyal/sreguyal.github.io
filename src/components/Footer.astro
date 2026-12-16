@@ -6,8 +6,11 @@ import { LINKS } from '@/consts';
   <span>
     [↗]: {LINKS.map(({ label, href }) => (
       <><a target='_blank' rel='me' href={href}>{label}</a>, </>
-    ))}<a href='/socials/'>Socials</a>, <a target='_blank' href='/rss.xml'>RSS</a>
+    ))}<a href='/socials/'>Socials</a>
   </span>
+  <p>
+    Thanks to Vlad Esafev for the <a href='https://astro.build/themes/details/twoism/'>Twoism Astro theme</a>.
+  </p>
 </footer>
 
 <style>
@@ -16,10 +19,12 @@ import { LINKS } from '@/consts';
 
     padding-top: 1em;
     margin-top: 3em;
+
+    color: var(--theme-sub-text);
   }
 
-  span {
-    color: var(--theme-sub-text);
+  p {
+    margin-top: 1em;
   }
 
   footer::before {

@@ -26,11 +26,11 @@ Content goes here...
 `;
 
 const filename = `${slug}.mdx`;
-const filepath = join(import.meta.dir, '..', 'src', 'content', 'notes', filename);
+const filepath = join(import.meta.dir, '..', 'src', 'content', 'blog', filename);
 const file = Bun.file(filepath);
 
 if (await file.exists()) {
-  console.log('The draft note already exists, please use it');
+  console.log('A draft blog post already exists at that path.');
 } else {
   await file.write(frontmatter);
 

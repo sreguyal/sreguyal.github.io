@@ -22,12 +22,12 @@ Run `bun run build` to type-check the project and generate the static site in `d
 
 ## Customize
 
-Your name, links and site URL live in `src/consts.ts`, the intro in `src/content/intro.mdx`, notes in `src/content/notes`.
+Your name, links and site URL live in `src/consts.ts`. The intro lives in `src/content/intro.mdx` and blog posts live in `src/content/blog`.
 
 ## Scripts
 
 ```sh
-bun run note:create "Title" "Description"   # draft note
+bun run note:create "Title" "Description"   # draft blog post
 bun run portrait:create photo.jpg           # dithered portrait, macOS
-bun run image:dither photo.jpg              # dithered image for a note
+bun run image:dither photo.jpg              # dithered image for a blog post
 ```

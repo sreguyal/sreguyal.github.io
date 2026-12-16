@@ -13,8 +13,14 @@ export async function getStaticPaths() {
 
 const { note, prev, next } = Astro.props;
 const { Content } = await render(note);
+const text = (note.body ?? '')
+  .replace(/```[\s\S]*?```/g, '')
+  .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+  .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+  .replace(/<[^>]*>/g, '');
+const readingMinutes = Math.max(1, Math.ceil((text.match(/\b[\w]+(?:['’-][\w]+)*\b/g) ?? []).length / 200));
 ---
 
-<NoteLayout frontmatter={note.data} image={`/og/${note.id}.png`} {prev} {next}>
+<NoteLayout frontmatter={note.data} image={`/og/${note.id}.png`} {prev} {next} {readingMinutes}>
   <Content />
 </NoteLayout>

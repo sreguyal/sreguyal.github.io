@@ -1,4 +1,5 @@
 ---
+import 'katex/dist/katex.min.css';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 
 import NoteHeader from '@/components/NoteHeader.astro';
@@ -7,6 +8,7 @@ import NoteNav from '@/components/NoteNav.astro';
 const {
   frontmatter: { title, description, pubDate, updatedDate },
   image,
+  readingMinutes,
   prev,
   next,
 } = Astro.props;
@@ -14,6 +16,8 @@ const {
 
 <BaseLayout headProps={{ title, description, image }}>
   <NoteHeader {title} {pubDate} {updatedDate} />
+
+  <p class="reading-time">Estimated {readingMinutes} minute read</p>
 
   <article>
     <slot />
@@ -23,6 +27,10 @@ const {
 </BaseLayout>
 
 <style>
+  .reading-time {
+    color: var(--theme-sub-text);
+  }
+
   article {
     --astro-code-background: var(--theme-code-block);
     --astro-code-foreground: var(--theme-text);
@@ -57,6 +65,18 @@ const {
       height: auto;
     }
 
+    :global(.mathematica-robot) {
+      display: block;
+      max-width: 360px;
+      margin-inline: auto;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :global(.mathematica-robot) {
+        filter: invert(1);
+      }
+    }
+
     :global(figcaption) {
       color: var(--theme-sub-text);
       font-size: 0.9em;
@@ -80,6 +100,11 @@ const {
       overflow-wrap: anywhere;
 
       background-color: var(--theme-code-block);
+    }
+
+    :global(.katex-display) {
+      overflow-x: auto;
+      overflow-y: hidden;
     }
 
     :global(pre) {

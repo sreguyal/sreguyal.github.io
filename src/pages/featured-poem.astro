@@ -1,8 +1,18 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import NoteHeader from '@/components/NoteHeader.astro';
+import { Content as FeaturedPoem, frontmatter } from '@/content/featured-poem.mdx';
 ---
 
-<BaseLayout headProps={{ title: 'Featured Poem' }}>
-  <NoteHeader title='Featured Poem' />
+<BaseLayout headProps={{ title: frontmatter.title }}>
+  <NoteHeader title={frontmatter.title} />
+  <article>
+    <FeaturedPoem />
+  </article>
 </BaseLayout>
+
+<style>
+  article :global(p + p) {
+    margin-top: 1em;
+  }
+</style>

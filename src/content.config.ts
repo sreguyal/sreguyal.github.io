@@ -2,10 +2,10 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-// A `slug` in frontmatter overrides the entry id, which is the note's URL
-const notes = defineCollection({
+// A `slug` in frontmatter overrides the entry ID used in the post's URL.
+const blog = defineCollection({
   loader: glob({
-    base: './src/content/notes',
+    base: './src/content/blog',
     pattern: '**/*.{md,mdx}',
   }),
   schema: z.object({
@@ -17,4 +17,4 @@ const notes = defineCollection({
   }),
 });
 
-export const collections = { notes };
+export const collections = { blog };
