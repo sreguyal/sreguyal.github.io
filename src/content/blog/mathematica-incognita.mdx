@@ -16,7 +16,7 @@ but this blog post airs out some ideas that didn't fit in any of those formats.
 
 [Overview](#Overview) - Conversational paper summary
 
-[Equational theories](#Equational-theories) - Cool idea to highlight and build on
+[Equational theories](#Equational-theories) - A core idea to build on
 
 [Reflection](#Reflection) - Thinking of the future
 
@@ -24,32 +24,38 @@ but this blog post airs out some ideas that didn't fit in any of those formats.
 # Overview
 
 Mathematica Incognita is a framework for evaluating open-ended math exploration. It is closely related to
-previous studies of research taste and mathematical discovery of language models.
-However, it aims to tackle one of the problems of previous studies: the need to aggressively ablate a model's math
+previous studies of mathematical research taste, discovery, and question-asking
+capabilities of language models (Poesia et al., 2024;
+Tsoukalas et al., 2025; Mishra et al., 2025).
+However, it aims to tackle a problem of previous studies: the need to aggressively ablate a model's math
 knowledge in order to create a useful, uncontaminated evaluation metric.
 
-The reason for this problem is that studies of exploration/research taste in LLMs must define some unit of 
+The root of this problem is that studies of exploration/research taste in LLMs must define some unit of 
 successful discovery to benchmark against. 
-There are only two intuitive ways to do this: hide knowledge of previous discoveries and benchmark against those,
+There are two intuitive ways to do this: hide knowledge of previous discoveries and benchmark against those,
 or invent new discoveries for a model to find. 
 
 The former is easy to interpret and has a clear path towards implementation, but as
 mentioned before, it requires a model to be somewhat lobotomized.
 That makes it difficult to extrapolate findings to the research-grade models that exist today.
+On the other hand, inventing many new discoveries is a tall order!
 
-On the other hand, inventing many new discoveries is a tall order! 
-All of that doesn't even get into the inherent subjectivity of exploration quality.
+(That's not even to speak of the inherent subjectivity of exploration quality.)
 
-Our framework uses equational theories as small, self-contained theory spaces for exploration. Furthermore, it 
-establishes two 
-desiderata of good mathematical explorations for evaluation: usefulness for solving future problems and idea diversity. 
-For more details of implementation and results, check out the paper/code!
+Our framework uses equational theories as small, self-contained theory spaces for exploration. Because we can 
+programatically generate these theories and use automated reasoning tools to generate questions within 
+them, we can now imagine generating a suite of
+mini-discoveries for a model to uncover. Furthermore, to ground the subjectivity of exploration quality, our framework 
+targets two 
+desiderata of good mathematical explorations for evaluation: usefulness for solving future problems and idea diversity.
+
+For more details of implementation and results, check out the paper/code.
 
 
 # Equational theories
 
-One of the cool central ideas of this paper is using equational theories as easy-to-generate, separate, self-contained
-theories for a language model to explore. We were, of course, inspired by the Equational Theories Project notably publicized
+One of the central ideas of this paper is using equational theories as easy-to-generate, self-contained
+theories for a language model to explore. We were inspired by the Equational Theories Project notably publicized
 by Terry Tao in 2024. We substantially extended the purview of an equational theories-based task with our two desiderata,
 rather than solely building an implication graph,
 as well as with our focus on two-axiom theories.
@@ -63,56 +69,66 @@ term ::= variable | (term * term)
 axiom ::= term = term
 ```
 
-Beyond that, there are a large variety of automated reasoning tools (automated theorem provers like Vampire and SMT-solvers
+Now we can iteratively apply these grammar rules to generate arbitrary axioms for our theories!
+
+The setting of equational theories is also nice because there are a variety of automated reasoning tools (automated theorem provers like Vampire and SMT-solvers
 like cvc5) that can be used to develop tasks within these equational theories.
 
 Although our paper only studied a tiny signature,
-our code can easily be extended to larger signatures and we would like to see what happens with that (12/16/26 -- WIP).
-Furthermore, I don't think we explored these equational theories as a testbed to their full potential with our two desiderata/tasks.
-If you have any interest/ideas on a task that
-you think equational theories could be suitable for, would be happy to hear from you!
+our code can easily be extended to larger signatures and we are working on some small tests of what happens with that (12/16/26 -- WIP).
+Beyond that, I don't think we explored these equational theories as a testbed to their full potential with our two desiderata/tasks.
+If you have any ideas for a task that
+you think equational theories could be suitable for, would be happy to hear from you.
 
 # Reflection
 
 Now we get to the classic grad student question: What was the point of all of this?
 
 Even though the project is in some loose sense a model benchmark, I don't care much for lighting the 
-way towards the best autonomous math researcher language model ever.
+way towards the best autonomous math researcher language model ever. That's not what I'm excited about.
 
-A field as theoretical as pure math largely exists as a cultural artifact. Specifically, it exists because many people
+A field as theoretical as pure math largely exists as a cultural artifact. Specifically, it exists because people
 decided that it was interesting and worthy of supporting even if it had no concrete financial benefits or
-applications to broader societal welfare. The reasons for this are some complex blend of aesthetic appreciation
+applications to broader societal welfare. The reasons for this are some blend of aesthetic appreciation
 and the "unreasonable effectiveness
-of math", i.e., the manner in which new math often becomes useful for solving physics problems/developing future technologies. Despite this unreasonable effectiveness,
-a large swathe of today's math has no clear connection to the physical world, as mathematicians have freedom
-to allocate their attentions as they please.
+of math", i.e., the manner in which new math often becomes useful for solving physics problems/developing future technologies. 
+Despite this unreasonable effectiveness,
+a large swathe of today's math has no clear connection to the physical world, as mathematicians have academic freedom
+to allocate their attention as they please.
 
-Because pure math is inherently cultural and human in this way, it doesn't make sense to create an autonomous super math researcher language model
-that can ask and answer its own questions. 
-If humans are fully cut out of the mathematical research process, the human cultural motivation would be gone.
-(I also don't think large companies would care to build such a thing because at that point math would not be
+Because pure math is inherently cultural and human in this way, it doesn't quite make sense to 
+create an autonomous super math researcher language model
+that can ask and answer its own questions without any humans at all. 
+Perhaps such a model would generate oceans of math so rapidly that the entire human research community
+would not be able to keep up, at which point it begs the question of why humans would still pay attention.
+If humans are entirely cut out of the mathematical research process, human cultural motivation is gone.
+(I also doubt that large companies would care to build such a thing because at that point math would not be
 a useful, recognizable benchmark for investor aurafarming.)
 
-Of course, a highly competent autonomous AI researcher could be useful to the world in other fields that are more closely related to solving societal afflictions,
+Of course, a highly competent autonomous AI researcher could be useful to the world in other fields that are more 
+closely related to solving societal afflictions,
 such as by drastically cutting the world's carbon emissions or enabling personalized health monitoring and/or cures.
-Still, I am doubtful of the existence of such magic technical solutions.
+These goals are more compelling to me.
+Still, I am doubtful of the existence of such magic technical solutions coming from autonomous AI researchers.
 Big problems like climate change and global health crises are also inherently human and do not have purely technical fixes.
-And I do also feel pessimistic that the large companies capable of developing such superhuman autonomous AI researchers have interests
+And I do feel pessimistic that the large companies capable of developing such superhuman autonomous AI researchers have interests
 that are well-aligned with helping society in these ways.
 
 So, all of that's about what I don't believe in. 
 
-I still find this research project fun and interesting. Here's one relevant curiosity that I'm
-wondering about: Why are language models that are so good at solving research problems still not good at defining their own compelling research directions? How can these two levels of reasoning capability coexist?
+But I do find this research project fun and interesting within more academic contexts. Here's one relevant curiosity that I'm
+wondering about: Why are language models that are so good at solving research problems still not good at 
+defining their own compelling research directions? 
+How can these two drastically different levels of reasoning capability coexist?
 There are shallow answers to this question, but I think on various 
-logical and intuitive levels, it is a surprising result.
+logical and intuitive levels, it is still a surprising result.
 
-Taking a much larger step back into the realm of daydreaming, I think it would be cool if it were possible to somehow probe the nature of these 
+Taking a much larger step back into the realm of daydreaming, I think it would be interesting if it were possible to somehow probe the nature of these 
 very advanced cognitive tasks that humans are able to do using these language models.
 
 On a final note, I do feel solemn about this near-overnight transformation in math theory research.
 I started thinking about AI4math in 2023, long before most people dreamed such capable AI systems were possible within ten 
-years, much less two.
+years, much less three.
 Math is such an ancient intellectual tradition. Revolutions have happened before, say, with negative 
 or imaginary numbers, but those seem more "organic" than shaking a magic-8 ball and getting back a 
 thousand pages of Lean code.
@@ -121,6 +137,8 @@ At the very least, the course of historical events is full of surprises.
 
 *Loose discussion list:*
 
-- Dirk J. Struik, *A Concise History of Mathematics*.
-- Timothy Gowers, “The Two Cultures of Mathematics.”
+- Dirk J. Struik, *A Concise History of Mathematics* (1948).
+- Timothy Gowers, “The Two Cultures of Mathematics” (2000).
+- Akshay Venkatesh, “Some Thoughts on Automation and Mathematical Research” (2024).
 - Akshay Venkatesh, “Human Mathematics in the Age of Reasoning Machines” (2025).
+- David Bessis, “Beyond the Theorem Economy” (2026).
