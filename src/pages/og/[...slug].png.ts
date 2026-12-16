@@ -3,7 +3,7 @@ import type { APIRoute, GetStaticPaths } from 'astro';
 import satori from 'satori';
 import sharp from 'sharp';
 
-import { SITE_DESCRIPTION, SITE_TITLE } from '@/consts';
+import { SITE_TITLE } from '@/consts';
 import { getNotes } from '@/lib/notes';
 
 const font = await readFile('public/fonts/IBMPlexMono-Regular.woff2');
@@ -11,7 +11,7 @@ const font = await readFile('public/fonts/IBMPlexMono-Regular.woff2');
 export const getStaticPaths = (async () => {
   const notes = await getNotes();
   return [
-    { params: { slug: 'index' }, props: { title: SITE_DESCRIPTION } },
+    { params: { slug: 'index' }, props: { title: SITE_TITLE } },
     { params: { slug: 'blog' }, props: { title: 'Blog' } },
     ...notes.map((note) => ({
       params: { slug: note.id },

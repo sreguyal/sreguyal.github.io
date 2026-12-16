@@ -1,5 +1,5 @@
 export const SITE_TITLE = 'Sabrina Reguyal';
-export const SITE_DESCRIPTION = 'Notes from a beautiful place out in the country';
+export const SITE_DESCRIPTION = '';
 export const SITE_URL = process.env.SITE_URL || 'https://sreguyal.github.io';
 
 export const PORTRAIT: { light: string; dark?: string } | undefined = {
